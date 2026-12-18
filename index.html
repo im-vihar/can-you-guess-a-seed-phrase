@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Can you guess a crypto wallet?</title>
+    <meta
+      name="description"
+      content="Twelve ordinary words guard a crypto wallet. Try to guess them, and see why brute force fails and people don't."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <datalist id="bip39"></datalist>
+
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Twelve words guard a million dollars. Why can't anyone guess them?</h1>
+        <p class="lede">
+          A crypto wallet comes down to a list of twelve ordinary words. Anyone who types those
+          words into wallet software owns the money. There is no password reset and no bank to
+          call. So why doesn't somebody just try words until one works?
+        </p>
+        <p>This page lets you try. It takes about five minutes.</p>
+      </div>
+      <div class="hero-sheet" id="hero"></div>
+    </header>
+
+    <main>
+      <!-- warm-up -->
+      <section class="level" id="warmup" aria-labelledby="h-warmup">
+        <h2 id="h-warmup">Warm-up: guess one word</h2>
+        <p>
+          Before we get to twelve words, try one. The page picked a secret word from the same list
+          real wallets use. Type guesses until you find it.
+        </p>
+        <div class="toy" id="toy-guessone"></div>
+        <p>
+          Turn on the hints and it gets easy, because every guess cuts the list in half. A real
+          wallet never tells you "warmer" or "colder", so you'd be stuck at about 1024 guesses
+          for one word.
+        </p>
+      </section>
+
+      <!-- 1 -->
+      <section class="level" id="words" aria-labelledby="h-words">
+        <h2 id="h-words"><span class="num">1</span> Words are numbers</h2>
+        <p>
+          Every word comes from one fixed list of 2048 words, the BIP-39 wordlist. Wallet software
+          never looks at the word itself, only at its position on the list. <code>abandon</code> is
+          number 0 and <code>zoo</code> is number 2047.
+        </p>
+        <p>
+          Since 2048 is 2<sup>11</sup>, each position fits in exactly 11 bits. Change a word on the
+          sheet below and watch its 11 bits change.
+        </p>
+        <div class="toy" id="toy-words"></div>
+        <h3>Where do the words come from?</h3>
+        <p>
+          A wallet app doesn't pick words it "likes". It flips a digital coin over and over and
+          writes down heads as 1 and tails as 0. Eleven flips make one word. Try it yourself.
+        </p>
+        <div class="toy" id="toy-coins"></div>
+        <p>
+          Twelve words give 132 bits. The first 128 are pure randomness. The last 4 are a checksum,
+          and they are the reason the last word is a little special.
+        </p>
+      </section>
+
+      <!-- 2 -->
+      <section class="level" id="checksum" aria-labelledby="h-checksum">
+        <h2 id="h-checksum"><span class="num">2</span> The last word checks the others</h2>
+        <p>
+          The wallet runs the first 128 bits through SHA-256 and keeps the first 4 bits of the
+          result. Those 4 bits must match the last 4 bits of word twelve. Get one word wrong and the
+          check almost always fails, so a typo is caught before you lose anything.
+        </p>
+        <p>
+          Below are all 2048 words that could go in slot twelve, given your first eleven. Only the
+          marked ones pass. Click any word to try it.
+        </p>
+        <div class="toy" id="toy-checksum"></div>
+        <p>
+          Exactly 128 of the 2048 pass, one in sixteen. So a guesser can skip 15 out of every 16
+          phrases without doing any real work. Against 2<sup>128</sup> that barely helps, as the
+          next sections show.
+        </p>
+      </section>
+
+      <!-- 3 -->
+      <section class="level" id="chain" aria-labelledby="h-chain">
+        <h2 id="h-chain"><span class="num">3</span> From words to an address</h2>
+        <p>
+          A guesser can't check a phrase by looking at it. They have to turn it into an address and
+          see if that address holds money. Here is the whole road, run for real in your browser.
+        </p>
+        <div class="toy" id="toy-chain"></div>
+        <p>
+          Change one word and every box after it changes completely. A near miss doesn't look any
+          closer to the right answer, so there's no "warmer" or "colder" here either. A guesser
+          only learns yes or no.
+        </p>
+        <p>
+          The slow step is on purpose. PBKDF2 runs 2048 rounds of HMAC-SHA512 before anything else
+          can happen, then the key tree needs elliptic-curve math. That's nothing for one guess,
+          but it adds up fast when you need a trillion.
+        </p>
+      </section>
+
+      <!-- 4 -->
+      <section class="level" id="race" aria-labelledby="h-race">
+        <h2 id="h-race"><span class="num">4</span> The guessing race</h2>
+        <p>
+          Let's measure how fast your device can guess. The test runs the full road from section 3
+          on random phrases for a second and a half, on every core you have.
+        </p>
+        <div class="toy" id="toy-race"></div>
+        <p>
+          The number to beat is 2<sup>128</sup>, about 3.4 × 10<sup>38</sup>. On average a guesser
+          finds the phrase halfway through, so call it 1.7 × 10<sup>38</sup> tries. That is far
+          more than the number of stars in the observable universe. The ruler below puts a few
+          big numbers side by side. Each bar is as long as the number has digits, so one step longer
+          means ten times bigger.
+        </p>
+        <div class="toy toy-bare" id="toy-ruler"></div>
+      </section>
+
+      <!-- 5 -->
+      <section class="level" id="people" aria-labelledby="h-people">
+        <h2 id="h-people"><span class="num">5</span> Where it actually breaks</h2>
+        <p>
+          So the math holds up. Wallets still get emptied, though, and usually because someone
+          learned some of the words, from a photo in a cloud backup or a phrase typed into a fake
+          support chat.
+        </p>
+        <p>
+          Each hidden word multiplies the work by 2048, so each word that leaks divides it by 2048.
+          Change what the guesser knows and see what happens.
+        </p>
+        <div class="toy" id="toy-people"></div>
+        <h3>Words that weren't random</h3>
+        <p>
+          Everything above assumes the words were picked by a good random number generator. When
+          people choose their own words, they pick song lyrics, quotes and favorite things, and a
+          guesser can try those first. Years ago, people kept money in "brain wallets" made from a
+          memorable sentence, and many were emptied within minutes. Some early wallet apps also
+          used weak random generators, which made their phrases far easier to search than
+          2<sup>128</sup>. In both cases the fix is to let well-tested wallet software pick the
+          words.
+        </p>
+      </section>
+
+      <!-- 6 -->
+      <section class="level" id="challenge" aria-labelledby="h-challenge">
+        <h2 id="h-challenge"><span class="num">6</span> Your turn to guess</h2>
+        <p>
+          This page made a practice wallet with its own phrase. You know its address and most of
+          its words. Your browser will try every possible filler for the blanks, using the same
+          code as section 4, until one gives that address.
+        </p>
+        <div class="toy" id="toy-challenge"></div>
+        <p>
+          One blank is instant. Two blanks take a few minutes at most. Three blanks is too slow for
+          a browser, but a gaming PC would find them in minutes. That's why leaking even most of
+          your words is as bad as leaking all of them.
+        </p>
+      </section>
+
+      <section class="level" id="quiz" aria-labelledby="h-quiz">
+        <h2 id="h-quiz">Quick quiz</h2>
+        <p>Five questions to check what stuck.</p>
+        <div class="toy" id="toy-quiz"></div>
+      </section>
+
+      <section class="takeaway" aria-labelledby="h-take">
+        <h2 id="h-take">So, can you guess a wallet?</h2>
+        <p>
+          Not by guessing. Even every computer on Earth would need far longer than the universe has
+          existed. But you can lose a wallet in a second by showing the words to someone. Write the phrase on paper or metal,
+          keep it offline, and never type it into a website, a chat or a photo.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Every phrase on this page was generated in your browser and holds no money. Nothing you do
+        here is sent anywhere: the page makes no network requests after it loads.
+      </p>
+      <p>
+        By <a href="https://vihar.cc">Vihar Modugula</a>. Made for
+        <a href="https://explorables.hackclub.com/">Hack Club Explorables</a>. Crypto from
+        <a href="https://github.com/paulmillr/scure-bip39">@scure/bip39</a>,
+        <a href="https://github.com/paulmillr/scure-bip32">@scure/bip32</a> and Web Crypto.
+      </p>
+      <h2 class="sources-h">Sources</h2>
+      <ul class="sources">
+        <li>
+          <a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki">BIP-39</a>:
+          the 2048-word list, the checksum, and PBKDF2 with 2048 rounds of HMAC-SHA512.
+        </li>
+        <li>
+          <a href="https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki">BIP-32</a>:
+          turning the seed into a master key and a key tree.
+        </li>
+        <li>
+          <a href="https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki">BIP-44</a>:
+          the path <code>m/44'/0'/0'/0/0</code>.
+        </li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc8018">RFC 8018</a>: how PBKDF2 works.</li>
+        <li>
+          <a href="https://science.nasa.gov/mission/wmap/wmap-overview/">NASA WMAP</a>: the universe
+          is about 13.77 billion years old.
+        </li>
+        <li>
+          <a href="https://www.esa.int/Science_Exploration/Space_Science/Herschel/How_many_stars_are_there_in_the_Universe">ESA</a>:
+          roughly 10<sup>22</sup> to 10<sup>24</sup> stars in the universe.
+        </li>
+        <li>
+          <a href="https://ourworldindata.org/world-population-growth">Our World in Data</a>: more
+          than 8 billion people.
+        </li>
+        <li>
+          The guessing speeds for a gaming PC, 10,000 graphics cards and every computer on Earth
+          are my own rough estimates, picked on the generous side. Your device's speed is measured
+          live on the page.
+        </li>
+      </ul>
+    </footer>
+  </body>
+</html>

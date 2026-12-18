@@ -1,0 +1,749 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #222;
+  background: #fafafa;
+  margin: 0;
+}
+
+main,
+.hero,
+footer {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+h2 {
+  font-size: 30px;
+  margin-top: 60px;
+}
+
+p {
+  max-width: 650px;
+}
+
+code {
+  background: #eee;
+  padding: 1px 4px;
+}
+
+button {
+  font-size: 16px;
+  padding: 8px 14px;
+  margin: 4px 4px 4px 0;
+  cursor: pointer;
+  background: #0057d9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+}
+
+button:hover {
+  background: #0044aa;
+}
+
+button:disabled {
+  background: #aaa;
+  cursor: default;
+}
+
+.btn-secondary {
+  background: white;
+  color: #0057d9;
+  border: 1px solid #0057d9;
+}
+
+.muted {
+  color: #666;
+}
+
+.small {
+  font-size: 15px;
+}
+
+/* the box each interactive thing sits in */
+.toy {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 16px;
+  margin: 20px 0;
+}
+
+.toy-bare {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* side by side on big screens, stacked on phones */
+.words-layout,
+.chain-layout,
+.ch-layout,
+#toy-people,
+.cs-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.words-layout > *,
+.chain-layout > *,
+.ch-layout > *,
+#toy-people > *,
+.cs-side > * {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+/* top section */
+.hero {
+  padding-top: 30px;
+  padding-bottom: 20px;
+}
+
+.hero-sheet {
+  max-width: 420px;
+}
+
+.hero-actions .note {
+  color: #666;
+  font-size: 15px;
+}
+
+/* the 12 word card */
+.sheet {
+  background: white;
+  border: 1px solid #999;
+  padding: 10px;
+}
+
+.sheet-head {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.stamp {
+  color: red;
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+.sheet-words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-words li {
+  padding: 4px;
+  border-bottom: 1px solid #eee;
+}
+
+.sheet-words li.lit,
+.sheet-words li.flash {
+  background: #fff3a0;
+}
+
+.sheet-n {
+  display: inline-block;
+  width: 26px;
+  color: #888;
+}
+
+.sheet-word {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+}
+
+input.sheet-word {
+  width: 70%;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  padding: 2px 4px;
+}
+
+input.sheet-word.bad {
+  border-color: red;
+  color: red;
+}
+
+li.hidden .sheet-word {
+  color: #999;
+}
+
+/* section 1: bits */
+.bits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  gap: 6px 16px;
+}
+
+.bits-group {
+  padding: 2px;
+}
+
+.bits-group.lit {
+  background: #fff3a0;
+}
+
+.bit {
+  display: inline-block;
+  width: 10px;
+  height: 14px;
+  border: 1px solid var(--c);
+  margin-right: 1px;
+  background: white;
+}
+
+.bit.on {
+  background: var(--c);
+}
+
+.bit.cs {
+  border-color: orange;
+}
+
+.bit.cs.on {
+  background: orange;
+}
+
+.bit.demo {
+  --c: black;
+}
+
+.bits-num {
+  display: block;
+  font-size: 12px;
+  color: #888;
+}
+
+.legend {
+  font-size: 15px;
+  color: #666;
+}
+
+.legend > span {
+  margin-right: 14px;
+}
+
+.ok {
+  color: green;
+}
+
+.bad {
+  color: red;
+}
+
+/* section 2: the big grid */
+.grid2048 {
+  display: grid;
+  grid-template-columns: repeat(64, 1fr);
+  gap: 1px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+  .grid2048 {
+    grid-template-columns: repeat(32, 1fr);
+  }
+}
+
+.cell {
+  aspect-ratio: 1;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background: #e5e5e5;
+}
+
+.cell.valid {
+  background: #0057d9;
+}
+
+.cell:hover {
+  background: black;
+}
+
+.cell.picked {
+  outline: 2px solid orange;
+}
+
+code.tail.ok {
+  background: #b6f0b6;
+}
+
+code.tail.bad {
+  background: #f8c0c0;
+}
+
+/* section 3: the chain */
+.flow {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.flow-how {
+  font-size: 15px;
+  color: #666;
+  margin: 8px 0 4px;
+}
+
+.flow-how::before {
+  content: '↓ ';
+}
+
+.flow-box {
+  border: 1px solid #999;
+  padding: 8px;
+  background: white;
+}
+
+.flow-head span {
+  color: #888;
+  font-size: 14px;
+  margin-left: 8px;
+}
+
+.flow-diff {
+  float: right;
+}
+
+.flow-value {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.flow-value.addr {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+mark {
+  background: #fff3a0;
+}
+
+/* section 4 */
+.chip {
+  background: white;
+  color: #222;
+  border: 1px solid #aaa;
+}
+
+.chip:hover {
+  background: #eee;
+}
+
+.chip[aria-checked='true'] {
+  background: #222;
+  color: white;
+}
+
+.race-time {
+  font-size: 36px;
+  font-weight: bold;
+  color: #c00;
+  margin: 4px 0;
+}
+
+.race-label {
+  margin-bottom: 0;
+  color: #666;
+}
+
+.race-bar {
+  height: 14px;
+  border: 1px solid #999;
+  background: white;
+  margin: 10px 0;
+}
+
+.race-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #0057d9;
+}
+
+/* the ruler is just a list of bars */
+.ruler-tick {
+  display: none;
+}
+
+.ruler-mark {
+  margin-bottom: 12px;
+}
+
+.ruler-mark::before {
+  content: '';
+  display: block;
+  height: 10px;
+  width: calc(var(--x) * 100%);
+  background: #999;
+}
+
+.ruler-mark.hot::before {
+  background: #c00;
+}
+
+.ruler-mark.hot .ruler-label {
+  color: #c00;
+  font-weight: bold;
+}
+
+.ruler-label br {
+  display: none;
+}
+
+.ruler-label em {
+  font-style: normal;
+  color: #666;
+  margin-left: 6px;
+}
+
+/* section 5 */
+.people-controls label {
+  display: block;
+  margin-top: 10px;
+}
+
+.people-controls input[type='range'] {
+  width: 100%;
+}
+
+.tiles {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.tiles li {
+  border: 1px dashed #bbb;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  overflow: hidden;
+  color: #999;
+}
+
+.tiles li.known {
+  border: 1px solid #333;
+  background: #fff3a0;
+  color: #222;
+}
+
+.gauge {
+  position: relative;
+  height: 12px;
+  background: #ddd;
+  margin: 40px 0 40px;
+}
+
+.gauge-line {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: 12px;
+  height: 8px;
+  border-left: 1px solid black;
+}
+
+.gauge-line span {
+  font-size: 12px;
+  color: #666;
+  white-space: nowrap;
+  position: absolute;
+  top: 8px;
+  right: 4px;
+}
+
+/* second label goes on the other side of its line so they don't overlap */
+.gauge-line + .gauge-line span {
+  right: auto;
+  left: 4px;
+}
+
+.gauge-marker {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  bottom: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.verdict {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.verdict.easy {
+  color: #c00;
+}
+
+.verdict.risky {
+  color: #d27000;
+}
+
+.verdict.safe {
+  color: green;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+}
+
+.times dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+/* section 6 */
+.ch-addr code {
+  word-break: break-all;
+}
+
+.win {
+  color: green;
+  font-weight: bold;
+}
+
+.lose {
+  color: #c00;
+  font-weight: bold;
+}
+
+.takeaway {
+  border-top: 2px solid #222;
+  margin-top: 60px;
+}
+
+footer {
+  color: #666;
+  font-size: 15px;
+  padding-top: 30px;
+  padding-bottom: 40px;
+}
+
+/* warm-up */
+.guess-form {
+  display: flex;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.guess-form input {
+  flex: 1;
+  min-width: 0;
+  font-size: 18px;
+  padding: 8px;
+  border: 2px solid #999;
+  border-radius: 4px;
+}
+
+.guess-form input:focus {
+  border-color: #0057d9;
+  outline: none;
+}
+
+.guess-form button {
+  margin: 0;
+}
+
+.guess-msg {
+  min-height: 27px;
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+.guess-msg.bad {
+  color: #c00;
+}
+
+.guess-msg.win {
+  color: green;
+}
+
+.guess-hints {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.guess-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  background: #f2f2f2;
+  padding: 8px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.guess-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.guess-cols > :first-child {
+  flex: 3 1 320px;
+  min-width: 0;
+}
+
+.guess-cols > :last-child {
+  flex: 1 1 160px;
+}
+
+.guess-map {
+  display: grid;
+  grid-template-columns: repeat(64, 1fr);
+  gap: 1px;
+  cursor: pointer;
+}
+
+.gcell {
+  aspect-ratio: 1;
+  background: #cfd8e8;
+}
+
+.gcell:hover {
+  background: #0057d9;
+}
+
+.gcell.out {
+  background: #f0f0f0;
+}
+
+.gcell.tried {
+  background: #555;
+}
+
+.gcell.found {
+  background: #1db31d;
+  outline: 2px solid green;
+  position: relative;
+  z-index: 1;
+}
+
+.guess-h {
+  font-weight: bold;
+  margin: 0 0 4px;
+}
+
+.guess-history {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+}
+
+.guess-history li {
+  padding: 2px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.guess-history li span {
+  color: #888;
+}
+
+.guess-history li.hit {
+  color: green;
+  font-weight: bold;
+}
+
+.guess-history li.empty {
+  color: #999;
+}
+
+/* coins */
+.coins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.coin {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ddd;
+  color: #333;
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+}
+
+.coin:hover {
+  background: #ccc;
+}
+
+.coin.heads {
+  background: #f5c400;
+}
+
+/* quiz */
+.quiz-q {
+  margin-bottom: 24px;
+}
+
+.quiz-option {
+  display: block;
+  text-align: left;
+  margin: 6px 0;
+}
+
+.quiz-option:disabled {
+  background: white;
+  color: #888;
+  border-color: #ccc;
+}
+
+.quiz-option.correct {
+  border: 2px solid green;
+  color: green;
+}
+
+.quiz-option.wrong {
+  border: 2px solid red;
+  color: red;
+}
+
+.quiz-score {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* sources list in the footer */
+.sources-h {
+  font-size: 20px;
+  margin-top: 24px;
+}
+
+.sources {
+  padding-left: 20px;
+}
+
+.sources li {
+  margin-bottom: 6px;
+}
