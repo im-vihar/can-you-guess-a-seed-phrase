@@ -12,8 +12,8 @@ export function mountHero(root) {
     el(
       'div',
       { class: 'hero-actions' },
-      el('button', { class: 'btn', onclick: () => setPhrase(randomIndices(), 'hero') }, 'Roll new words'),
-      el('p', { class: 'note' }, 'Made up just now, in your browser. It holds no money.'),
+      el('button', { class: 'btn', onclick: () => setPhrase(randomIndices(), 'hero') }, 'Roll new ones'),
+      el('p', { class: 'note' }, 'Made up just now in your browser. It holds no money, sadly.'),
     ),
   );
 }

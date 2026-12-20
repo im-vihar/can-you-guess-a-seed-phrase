@@ -6,11 +6,11 @@ import { onPhrase, setWord, getPhrase } from '../lib/state.js';
 import { phraseToAddress, indicesToPhrase, PATH } from '../lib/bip.js';
 
 const STEPS = [
-  { key: 'seed', name: 'Seed', size: '512 bits', how: 'Stretch it with PBKDF2: 2048 rounds of HMAC-SHA512, salted with the word "mnemonic"' },
+  { key: 'seed', name: 'Seed', size: '512 bits', how: 'Stretch it with PBKDF2, which runs 2048 rounds of HMAC-SHA512, salted with the word "mnemonic"' },
   { key: 'master', name: 'Master key', size: '256 bits', how: 'One more HMAC-SHA512, keyed with "Bitcoin seed"' },
   { key: 'child', name: 'Account key', size: '256 bits', how: `Walk down the key tree along the path ${PATH}` },
   { key: 'pub', name: 'Public key', size: '33 bytes', how: 'Multiply a point on the secp256k1 curve by the key' },
-  { key: 'address', name: 'Address', size: 'what everyone sees', how: 'Hash with SHA-256 and RIPEMD-160, then spell it in Base58' },
+  { key: 'address', name: 'Address', size: 'what everyone sees', how: 'Hash it with SHA-256 and RIPEMD-160, then write the result out in Base58' },
 ];
 
 export function mountChain(root) {
@@ -87,8 +87,8 @@ export function mountChain(root) {
         'div',
         { class: 'chain-left' },
         sheet.el,
-        el('button', { class: 'btn', onclick: nudge }, 'Change one word'),
-        el('p', { class: 'muted small' }, 'This moves one word to the next word on the list. Highlighted characters are the ones that changed.'),
+        el('button', { class: 'btn', onclick: nudge }, 'Bump a word'),
+        el('p', { class: 'muted small' }, 'This bumps one word to the next one on the list. The highlighted characters are the ones that changed.'),
         timing,
       ),
       flow,

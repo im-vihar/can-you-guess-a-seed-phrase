@@ -36,8 +36,8 @@ export function mountChallenge(root) {
     return b;
   });
 
-  const goBtn = el('button', { class: 'btn btn-big' }, 'Find the missing words');
-  const newBtn = el('button', { class: 'btn btn-secondary' }, 'New practice wallet');
+  const goBtn = el('button', { class: 'btn btn-big' }, 'Hunt for the missing words');
+  const newBtn = el('button', { class: 'btn btn-secondary' }, 'Try another wallet');
   const bar = el('div', { class: 'race-bar ch-bar' }, el('span'));
   const stats = el('div', { class: 'ch-stats', 'aria-live': 'polite' });
 
@@ -72,7 +72,7 @@ export function mountChallenge(root) {
     const phrase = randomIndices();
     const out = await phraseToAddress(indicesToPhrase(phrase));
     wallet = { phrase, target: out.hash160, address: out.address, order: pickPositions() };
-    addr.replaceChildren('Its address is ', el('code', {}, out.address), '. It exists only on this page.');
+    addr.replaceChildren('The address is ', el('code', {}, out.address), '. It only exists on this page, and it holds nothing.');
     setBlanks(blanks);
   }
 
@@ -107,7 +107,7 @@ export function mountChallenge(root) {
     running = job;
     const res = await job.done;
     running = null;
-    goBtn.textContent = 'Find the missing words';
+    goBtn.textContent = 'Hunt for the missing words';
     tabEls.forEach((t) => (t.disabled = false));
     newBtn.disabled = false;
     render(res, true);
@@ -120,7 +120,7 @@ export function mountChallenge(root) {
         el(
           'p',
           { class: 'win' },
-          `Found it in ${duration(res.ms / 1000)}: `,
+          `Got it in ${duration(res.ms / 1000)}: `,
           m.map((p) => WORDS[res.found[p]]).join(', '),
           '. The address matches.',
         ),
@@ -131,7 +131,7 @@ export function mountChallenge(root) {
         el(
           'p',
           { class: 'lose' },
-          `Stopped. At this speed, finding ${m.length} missing words takes about ${duration(full)} on average. `,
+          `Stopped. At this speed, finding ${m.length} missing words would take about ${duration(full)} on average. `,
           m.length >= 3 ? 'A real wallet hides all twelve.' : '',
         ),
       );

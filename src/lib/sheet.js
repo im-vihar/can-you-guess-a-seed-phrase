@@ -4,8 +4,8 @@
 import { el } from './dom.js';
 import { WORDS } from './bip.js';
 
-// every other word is blue so you can tell where one word's bits stop
-export const slotColor = (i) => (i % 2 ? 'blue' : 'black');
+// alternate ink and blue so you can tell where one word's bits stop
+export const slotColor = (i) => (i % 2 ? '#7aa2f7' : 'var(--ink)');
 
 /**
  * opts.editable: words are inputs

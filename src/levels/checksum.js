@@ -45,10 +45,10 @@ export function mountChecksum(root) {
         {},
         'SHA-256 of the first 128 bits starts with ',
         el('code', {}, want.toString(2).padStart(4, '0')),
-        ok ? '. They match, so this phrase is valid.' : '. They differ, so a wallet rejects it.',
+        ok ? '. They match, so this phrase is valid.' : '. They don\'t match, so a wallet would reject it.',
       ),
     );
-    tally.textContent = `You tried ${tries} ${tries === 1 ? 'word' : 'words'}, and ${passes} passed.`;
+    tally.textContent = `You've tried ${tries} ${tries === 1 ? 'word' : 'words'}, and ${passes} passed.`;
     if (ok) setWord(11, i, 'checksum');
     cells.forEach((c, j) => c.classList.toggle('picked', j === i));
   }
@@ -79,14 +79,20 @@ export function mountChecksum(root) {
   });
 
   root.append(
+    el(
+      'p',
+      { class: 'cs-legend' },
+      el('span', {}, el('span', { class: 'cs-swatch valid' }), 'passes the checksum'),
+      el('span', {}, el('span', { class: 'cs-swatch no' }), 'rejected'),
+    ),
     grid,
     el(
       'div',
       { class: 'cs-side' },
       readout,
       tally,
-      el('button', { class: 'btn', onclick: () => pick(Math.floor(Math.random() * 2048)) }, 'Try a random word'),
+      el('button', { class: 'btn', onclick: () => pick(Math.floor(Math.random() * 2048)) }, 'Try a random one'),
     ),
   );
-  readout.append(el('p', { class: 'muted' }, 'Click a square to try that word in slot 12. Marked squares pass the check.'));
+  readout.append(el('p', { class: 'muted' }, 'Click a square to try that word in slot 12. The highlighted squares are the ones that pass.'));
 }

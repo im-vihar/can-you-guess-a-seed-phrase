@@ -25,12 +25,12 @@ export function mountGuessOne(root) {
     'aria-label': 'Your guess',
     'aria-describedby': 'guess-msg',
   });
-  const guessBtn = el('button', { type: 'submit' }, 'Guess');
+  const guessBtn = el('button', { type: 'submit' }, 'Guess it');
   const form = el('form', { class: 'guess-form' }, input, guessBtn);
   const msg = el('p', { id: 'guess-msg', class: 'guess-msg', 'aria-live': 'polite' });
 
   const hints = el('input', { type: 'checkbox', id: 'hints' });
-  const hintsLabel = el('label', { class: 'guess-hints' }, hints, ' Give me "before / after" hints (real wallets never do this)');
+  const hintsLabel = el('label', { class: 'guess-hints' }, hints, ' Give me "before / after" hints (a real wallet would never do this)');
 
   // --- stats + history ---
   const stats = el('div', { class: 'guess-stats' });
@@ -39,12 +39,12 @@ export function mountGuessOne(root) {
   // --- the map of all 2048 words ---
   const cells = WORDS.map((w, i) => el('span', { class: 'gcell', 'data-i': i, title: w }));
   const map = el('div', { class: 'guess-map', 'aria-hidden': 'true' }, cells);
-  const mapNote = el('p', { class: 'muted small' }, 'Every square is one word on the list. Click a square to guess it.');
+  const mapNote = el('p', { class: 'muted small' }, 'Each square is one word on the list. Click one to guess it.');
 
   // --- buttons ---
-  const autoBtn = el('button', { class: 'btn-secondary', type: 'button' }, 'Guess 100 random words for me');
-  const giveUpBtn = el('button', { class: 'btn-secondary', type: 'button' }, 'Show me the answer');
-  const newBtn = el('button', { class: 'btn-secondary', type: 'button' }, 'New secret word');
+  const autoBtn = el('button', { class: 'btn-secondary', type: 'button' }, 'Try 100 random ones');
+  const giveUpBtn = el('button', { class: 'btn-secondary', type: 'button' }, 'Just tell me');
+  const newBtn = el('button', { class: 'btn-secondary', type: 'button' }, 'Pick a new word');
 
   function reset() {
     secret = Math.floor(Math.random() * 2048);
@@ -76,8 +76,8 @@ export function mountGuessOne(root) {
     const left = hints.checked ? possible() : 2048 - tried.size;
     stats.replaceChildren(
       el('span', {}, 'Tries: ', el('strong', {}, String(tries))),
-      el('span', {}, 'Words it could still be: ', el('strong', {}, left.toLocaleString('en-US'))),
-      el('span', {}, 'Chance your next guess is right: ', el('strong', {}, done ? '-' : `1 in ${left.toLocaleString('en-US')}`)),
+      el('span', {}, 'Could still be: ', el('strong', {}, left.toLocaleString('en-US'))),
+      el('span', {}, 'Chance next guess is right: ', el('strong', {}, done ? '-' : `1 in ${left.toLocaleString('en-US')}`)),
     );
 
     historyList.replaceChildren(
@@ -90,8 +90,8 @@ export function mountGuessOne(root) {
     // fade the words hints have ruled out
     cells.forEach((c, i) => c.classList.toggle('out', hints.checked && (i < lo || i > hi)));
     mapNote.textContent = hints.checked
-      ? "Every square is one word, in alphabetical order. Faded squares can't be the answer anymore. Click a square to guess it."
-      : 'Every square is one word, in alphabetical order. Click a square to guess it.';
+      ? "Each square is one word, in alphabetical order. Faded ones can't be the answer anymore. Click one to guess it."
+      : 'Each square is one word, in alphabetical order. Click one to guess it.';
 
     input.disabled = guessBtn.disabled = autoBtn.disabled = giveUpBtn.disabled = done;
   }
@@ -112,12 +112,12 @@ export function mountGuessOne(root) {
       cells[i].classList.replace('tried', 'found');
       history.push({ word: WORDS[i], hit: true });
       setMsg(
-        `Yes, it was "${WORDS[i]}"! You found it in ${tries} ${tries === 1 ? 'try' : 'tries'}. ` +
+        `That's it. It was "${WORDS[i]}", and you got it in ${tries} ${tries === 1 ? 'try' : 'tries'}. ` +
           (hints.checked
-            ? 'Hints let you throw away half the list each time, so about 11 tries is normal. Real wallets give no hints.'
+            ? 'Hints let you cut the list in half each time, so about 11 tries is normal. Real wallets don\'t offer that kindness.'
             : tries < 200
-              ? 'That was lucky. Without hints the average is about 1024 tries.'
-              : 'Without hints the average is about 1024 tries, so this is normal.'),
+              ? 'That was lucky. Without hints, the average is about 1024 tries.'
+              : 'Without hints, the average is about 1024 tries, so this is about what you\'d expect.'),
         'win',
       );
       draw();
@@ -148,7 +148,7 @@ export function mountGuessOne(root) {
     }
     const i = WORDS.indexOf(w);
     if (i < 0) {
-      setMsg(`"${w}" isn't one of the 2048 words. Start typing and pick one from the suggestions.`, 'bad');
+      setMsg(`"${w}" isn't one of the 2048 words. Start typing and pick from the suggestions.`, 'bad');
       input.select();
       return;
     }
@@ -175,7 +175,7 @@ export function mountGuessOne(root) {
       tryWord(pool[Math.floor(Math.random() * pool.length)], { quiet: true });
       n++;
     }
-    if (!done) setMsg(`I tried ${n} more random words and still didn't find it. A wallet needs all 12 words right at the same time.`);
+    if (!done) setMsg(`Tried ${n} more random words, and still nothing. A wallet needs all 12 words right at the same time, which is much harder.`);
     draw();
   });
 

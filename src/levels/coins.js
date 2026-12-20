@@ -29,7 +29,7 @@ export function mountCoins(root) {
     const bits = flips.join('');
     const n = parseInt(bits, 2);
     result.replaceChildren(
-      'Heads = 1, tails = 0, so you got ',
+      'Heads is 1 and tails is 0, so you got ',
       el('code', {}, bits),
       `. That's number ${n} on the list, which is the word `,
       el('strong', {}, WORDS[n]),
@@ -41,7 +41,7 @@ export function mountCoins(root) {
   root.append(
     el('div', { class: 'coins' }, coins),
     result,
-    el('button', { onclick: () => { flips.forEach((_, i) => (flips[i] = Math.random() < 0.5 ? 0 : 1)); draw(); } }, 'Flip them all'),
-    el('button', { class: 'btn-secondary', onclick: () => { flips.fill(null); draw(); } }, 'Reset'),
+    el('button', { onclick: () => { flips.forEach((_, i) => (flips[i] = Math.random() < 0.5 ? 0 : 1)); draw(); } }, 'Flip all eleven'),
+    el('button', { class: 'btn-secondary', onclick: () => { flips.fill(null); draw(); } }, 'Flip again'),
   );
 }

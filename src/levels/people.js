@@ -95,9 +95,9 @@ export function mountPeople(root) {
 
     const secsGpu = n / 2 / SPEEDS[1].rate;
     let v;
-    if (secsGpu < 86400) v = ['easy', 'Easy. Someone could empty this wallet today.'];
-    else if (secsGpu < 100 * YEAR) v = ['risky', 'Doable for someone with money and patience.'];
-    else v = ['safe', 'Out of reach. Nobody can guess this.'];
+    if (secsGpu < 86400) v = ['easy', 'Easy, sadly. Someone could drain this wallet today.'];
+    else if (secsGpu < 100 * YEAR) v = ['risky', 'Doable if someone has the money and patience.'];
+    else v = ['safe', 'Out of reach. Nobody is guessing this one.'];
     verdict.className = `verdict ${v[0]}`;
     verdict.textContent = v[1];
 
@@ -119,11 +119,13 @@ export function mountPeople(root) {
       { class: 'people-controls' },
       el('label', { for: 'known' }, 'Words the guesser knows ', knownOut),
       known,
+      el('div', { class: 'slider-labels' }, el('span', {}, 'knows none'), el('span', {}, 'knows all 12')),
       tiles,
-      el('label', { class: 'check' }, shuffled, ' They found all 12 words, but jumbled. The order is lost.'),
-      el('label', { class: 'check' }, pass, ' The owner also set a passphrase, a secret "25th word"'),
+      el('label', { class: 'check' }, shuffled, ' They found all 12 words, but scrambled. The order is lost.'),
+      el('label', { class: 'check' }, pass, ' The owner also set a passphrase (a secret "25th word")'),
       el('label', { for: 'passlen', class: 'sub' }, 'Random passphrase length ', passLenOut),
       passLen,
+      el('div', { class: 'slider-labels' }, el('span', {}, 'short'), el('span', {}, 'longer')),
     ),
     el('div', { class: 'people-result' }, count, gauge, verdict, times),
   );

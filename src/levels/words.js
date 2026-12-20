@@ -53,8 +53,8 @@ export function mountWords(root) {
 
     status.replaceChildren(
       checksumOK(p)
-        ? el('span', { class: 'ok' }, 'The last 4 bits match the checksum. This is a valid phrase.')
-        : el('span', { class: 'bad' }, 'The last 4 bits no longer match the checksum. A wallet would reject this phrase. Section 2 shows why.'),
+        ? el('span', { class: 'ok' }, 'The last 4 bits match the checksum, so this phrase is valid.')
+        : el('span', { class: 'bad' }, 'The last 4 bits don\'t match the checksum anymore, so a wallet would reject this phrase. Section 2 explains why.'),
     );
   });
 

@@ -18,7 +18,7 @@ export const SPEEDS = [
 export const speedState = { you: null };
 
 export function mountRace(root) {
-  const measureBtn = el('button', { class: 'btn btn-big' }, 'Measure my device');
+  const measureBtn = el('button', { class: 'btn btn-big' }, 'Test my device');
   const measured = el('p', { class: 'race-measured', 'aria-live': 'polite' });
 
   const chips = el('div', { class: 'chips', role: 'radiogroup', 'aria-label': 'Who is guessing' });
@@ -44,7 +44,7 @@ export function mountRace(root) {
   const universeOut = el('p', { class: 'race-universe' });
 
   const counter = el('div', { class: 'race-counter', hidden: true });
-  const goBtn = el('button', { class: 'btn btn-secondary' }, 'Start guessing');
+  const goBtn = el('button', { class: 'btn btn-secondary' }, 'Let it run');
 
   const rateOf = (s) => (s.id === 'you' ? speedState.you ?? 1000 : s.rate);
 
@@ -82,7 +82,7 @@ export function mountRace(root) {
     if (raf) {
       cancelAnimationFrame(raf);
       raf = 0;
-      goBtn.textContent = 'Start guessing';
+      goBtn.textContent = 'Let it run';
       return;
     }
     counter.hidden = false;
@@ -101,7 +101,7 @@ export function mountRace(root) {
           'p',
           { class: 'muted small' },
           share > 0
-            ? `The bar is empty because you'd have to zoom in ×10, ${zooms} times in a row, to see a single pixel of progress.`
+            ? `The bar looks empty because you'd need to zoom in ×10, ${zooms} times in a row, just to see one pixel of progress.`
             : '',
         ),
       );

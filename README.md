@@ -1,6 +1,8 @@
 # Can you guess a seed phrase?
 
-An explorable about why nobody can guess a 12-word crypto seed phrase: words as numbers, the checksum, and a real guessing race you run in your browser.
+by [Vihar Modugula](https://www.vihar.cc)
+
+Twelve ordinary words can protect a crypto wallet. This explorable looks at why nobody can guess them: words as numbers, the checksum, and a guessing race you can run in your own browser.
 
 Play it: https://can-you-guess-a-seed-phrase-cuxdiis-projects.vercel.app/
 
